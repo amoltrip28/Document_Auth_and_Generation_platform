@@ -1,0 +1,267 @@
+# AI-Assisted Document Authoring Platform - Project Explanation
+
+## Project Overview
+This is a full-stack web application that helps users create professional Word documents and PowerPoint presentations with AI assistance. The platform provides a modern, intuitive interface for managing document projects and organizing content into sections.
+
+## Technology Stack
+
+### Backend (FastAPI + Python)
+- **Framework**: FastAPI - Modern, fast web framework for building APIs
+- **Database**: SQLite with SQLAlchemy ORM
+- **Authentication**: JWT (JSON Web Tokens) for secure user authentication
+- **API Documentation**: Auto-generated Swagger UI at `/docs`
+
+### Frontend (React + Vite)
+- **Framework**: React 18 with Vite for fast development
+- **Routing**: React Router for navigation
+- **HTTP Client**: Axios for API communication
+- **Styling**: Modern CSS with glassmorphism effects, gradients, and animations
+- **Design**: Premium UI with Inter font, smooth transitions, and responsive layouts
+
+## Core Features
+
+### 1. User Authentication
+**How it works:**
+- Users can sign up with email and password
+- Backend securely hashes passwords and stores user data
+- Upon login, backend issues a JWT token
+- Token is stored in browser localStorage
+- All subsequent API requests include the token for authentication
+- Automatic logout on token expiration
+
+**User Flow:**
+1. Visit the signup page
+2. Enter email and password
+3. System creates account and logs you in automatically
+4. Redirected to dashboard
+
+### 2. Dashboard
+**What you see:**
+- User profile card with email and avatar (first letter of email)
+- Statistics showing number of projects created
+- Quick action cards for common tasks:
+  - Create Word Document
+  - Create PowerPoint Presentation
+  - Browse Projects
+  - Settings (coming soon)
+
+**Purpose:**
+Central hub for accessing all platform features and viewing your activity at a glance.
+
+### 3. Project Management
+
+#### Creating Projects
+**How it works:**
+1. Click "Create Word Document" or "Create PowerPoint" from dashboard
+2. Fill in project details:
+   - **Title**: Name of your document (e.g., "Marketing Strategy 2024")
+   - **Main Topic**: Brief description of what the document is about
+   - **Document Type**: Word or PowerPoint (pre-selected based on button clicked)
+3. Click "Create Project"
+4. System saves project to database and redirects to project detail page
+
+#### Viewing Projects
+**What you see:**
+- Grid layout of all your projects
+- Each project card shows:
+  - Document icon (📄 for Word, 📊 for PowerPoint)
+  - Project title and main topic
+  - Creation date
+  - Number of sections
+  - Document type badge
+- Click any card to view project details
+
+#### Project Details
+**Features:**
+- View complete project information
+- See all sections in the project
+- Add new sections with:
+  - Section title (e.g., "Introduction", "Methodology")
+  - Order index (automatically set)
+  - Optional content
+- Sections are displayed in order
+- Each section shows its title, content, and position
+
+### 4. Section Management
+**Purpose:**
+Break down your document into organized sections for better structure.
+
+**How it works:**
+1. Open a project
+2. Click "Add Section" button
+3. Enter section title and optional content
+4. Section is added to the project in order
+5. All sections are displayed as cards
+
+**Use Cases:**
+- **Word Document**: Introduction, Background, Methodology, Results, Conclusion
+- **PowerPoint**: Title Slide, Agenda, Problem Statement, Solution, Next Steps
+
+## Architecture
+
+### Backend API Endpoints
+
+**Authentication:**
+- `POST /auth/register` - Create new user account
+- `POST /auth/token` - Login and receive JWT token
+
+**Projects:**
+- `GET /projects/` - List all user's projects
+- `POST /projects/` - Create new project
+- `GET /projects/{id}` - Get specific project details
+- `GET /projects/{id}/sections` - Get all sections in a project
+- `POST /projects/{id}/sections` - Add new section to project
+
+### Frontend Architecture
+
+**Service Layer:**
+- `api.js` - Axios configuration with interceptors
+- `authService.js` - Authentication API calls
+- `projectService.js` - Project management API calls
+
+**Context:**
+- `AuthContext` - Global authentication state management
+
+**Components:**
+- `Login` - User login form
+- `Signup` - User registration form
+- `Dashboard` - Main dashboard with stats and quick actions
+- `Projects` - List all projects
+- `ProjectDetail` - View and manage single project
+- `CreateProject` - Form to create new project
+- `PrivateRoute` - Protected route wrapper
+
+**Routing:**
+- `/` - Dashboard (protected)
+- `/login` - Login page
+- `/signup` - Signup page
+- `/projects` - Projects list (protected)
+- `/projects/:id` - Project details (protected)
+- `/create-project` - Create project form (protected)
+
+## Design Features
+
+### Visual Design
+- **Glassmorphism**: Frosted glass effect on cards with backdrop blur
+- **Gradients**: Purple-to-blue gradient color scheme
+- **Animations**: Smooth fade-in, slide-in, and hover effects
+- **Typography**: Professional Inter font family
+- **Dark Theme**: Modern dark background with vibrant accents
+
+### User Experience
+- **Responsive**: Works on desktop and mobile devices
+- **Loading States**: Visual feedback during API calls
+- **Error Handling**: Clear, styled error messages
+- **Form Validation**: Client-side validation before submission
+- **Smooth Navigation**: Seamless transitions between pages
+
+## How to Run the Project
+
+### Backend
+```bash
+cd ai_doc_platform
+.\run_backend.bat
+```
+Backend runs at: http://127.0.0.1:8000
+API Documentation: http://127.0.0.1:8000/docs
+
+### Frontend
+```bash
+cd frontend
+npm install  # First time only
+npm run dev
+```
+Frontend runs at: http://localhost:5173
+
+## Demo Flow
+
+### First Time User
+1. **Visit** http://localhost:5173
+2. **Redirected** to login page (not authenticated)
+3. **Click** "Sign Up" link
+4. **Enter** email and password
+5. **Automatically logged in** and redirected to dashboard
+6. **See** welcome message and statistics
+7. **Click** "Create Word Document"
+8. **Fill in** project title and topic
+9. **Submit** and view project details
+10. **Add sections** to organize content
+11. **Navigate** back to projects to see your work
+
+### Returning User
+1. **Visit** http://localhost:5173/login
+2. **Enter** credentials
+3. **Redirected** to dashboard
+4. **Click** "Browse Projects" to see all projects
+5. **Click** any project to view/edit
+6. **Add more sections** or create new projects
+
+## Future Enhancements (Planned)
+
+1. **AI Content Generation**: Use Google Gemini API to generate section content
+2. **Document Export**: Export to actual Word (.docx) and PowerPoint (.pptx) files
+3. **Section Editing**: Edit and delete existing sections
+4. **Project Deletion**: Remove unwanted projects
+5. **Collaboration**: Share projects with team members
+6. **Templates**: Pre-built document templates
+7. **Rich Text Editor**: Format section content with bold, italic, lists, etc.
+8. **File Upload**: Attach images and files to sections
+9. **Version History**: Track changes over time
+10. **Settings Page**: Customize preferences and profile
+
+## Security Features
+
+- **Password Hashing**: Passwords are hashed before storage (never stored in plain text)
+- **JWT Tokens**: Secure, stateless authentication
+- **CORS Protection**: Only frontend origin is allowed
+- **Protected Routes**: Unauthorized users cannot access protected pages
+- **Token Expiration**: Automatic logout on expired tokens
+- **Input Validation**: Both client and server-side validation
+
+## Database Schema
+
+### Users Table
+- id (Primary Key)
+- email (Unique)
+- hashed_password
+- is_active
+
+### Projects Table
+- id (Primary Key)
+- title
+- document_type (word/powerpoint)
+- main_topic
+- owner_id (Foreign Key to Users)
+- created_at
+
+### Sections Table
+- id (Primary Key)
+- section_title
+- order_index
+- content (Optional)
+- project_id (Foreign Key to Projects)
+
+## Key Differentiators
+
+1. **Modern UI**: Premium design with glassmorphism and smooth animations
+2. **Full-Stack Integration**: Seamless backend-frontend communication
+3. **Project Organization**: Structured approach to document creation
+4. **Scalable Architecture**: Clean separation of concerns, easy to extend
+5. **Developer Experience**: Fast development with Vite, auto-reload, and TypeScript support
+
+## Presentation Script
+
+"This is an AI-Assisted Document Authoring Platform that streamlines the creation of professional documents and presentations. 
+
+The platform features a modern React frontend with a beautiful glassmorphic design, connected to a robust FastAPI backend with JWT authentication.
+
+Users can sign up, create projects for Word documents or PowerPoint presentations, organize content into sections, and manage everything through an intuitive dashboard.
+
+The architecture is scalable and ready for AI integration - the next phase will add Google Gemini API to automatically generate content for each section based on the project topic.
+
+The entire stack is production-ready with proper authentication, error handling, and a responsive design that works across all devices."
+
+---
+
+**Project Status**: ✅ Fully functional with authentication, project management, and section organization
+**Next Milestone**: AI content generation integration
